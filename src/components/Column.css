@@ -1,0 +1,165 @@
+.column {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 320px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  max-height: calc(100vh - 200px);
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.column-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+}
+
+.task-count {
+  background-color: #e0e0e0;
+  color: #666;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.column-todo .column-header {
+  border-bottom-color: #1976d2;
+}
+
+.column-todo .task-count {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.column-in-progress .column-header {
+  border-bottom-color: #f57c00;
+}
+
+.column-in-progress .task-count {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.column-completed .column-header {
+  border-bottom-color: #388e3c;
+}
+
+.column-completed .task-count {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.add-task-btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  background-color: white;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  color: #666;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.add-task-btn:hover {
+  border-color: #1976d2;
+  color: #1976d2;
+  background-color: #f5f9ff;
+}
+
+.add-task-btn:active {
+  transform: scale(0.98);
+}
+
+.column-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 100px;
+  padding: 4px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.column-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.column-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.column-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.column-content::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.column-content.dragging-over {
+  background-color: #e3f2fd;
+  border: 2px dashed #1976d2;
+}
+
+.dragging {
+  opacity: 0.8;
+  transform: rotate(2deg);
+}
+
+.empty-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #999;
+  text-align: center;
+}
+
+.empty-column svg {
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.empty-column p {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+}
+
+@media (max-width: 1024px) {
+  .column {
+    min-width: 280px;
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .column {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
